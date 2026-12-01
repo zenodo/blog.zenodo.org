@@ -79,6 +79,84 @@
 
   
     
+<a href="../../2026/05/21/2026-05-21-session-incident/"><h1>Session exposure incident (May 13–15, 2026)</h1></a>
+
+<p class="meta">
+  by
+  
+    
+    
+    <img class="img-rounded" width=18 height=18 src="../../static/img/authors/ntarocco.jpg" />
+    
+    
+    
+    Nicola Tarocco,
+  
+  on May 21, 2026
+</p>
+<hr />
+<div class="body"><div class="alert alert-warning" align="left" style="margin: 20px auto;max-width: 90%;">
+<p>
+Between May 13 and 15, 2026, a misconfiguration briefly caused some signed-in Zenodo user sessions to be served to other website visitors. This was an internal technical error, and <strong>not an external malicious attack or hack.</strong>
+</p>
+<br>
+<p>We have already fixed the issue and taken the necessary remediation steps, <strong>and for nearly everyone, no action is required.</strong></p>
+</p>
+</div><p>On May 15, 2026, the Zenodo team identified and resolved a web caching misconfiguration that temporarily exposed user sessions to other active users visiting specific URL pathways.</p>
+<ul>
+<li><strong>Incident start:</strong> May 13, 2026, at 15:30 CEST (13:30 UTC)</li>
+<li><strong>Incident resolution &amp; fix applied:</strong> May 15, 2026, at 15:15 CEST (13:15 UTC)</li>
+</ul>
+<p>We take data privacy and platform security seriously. Below is a transparent breakdown of what happened, the limited scope of the impact, how we resolved it, and what it means for your account.</p>
+<h4>Why was the change made?</h4>
+<p>Zenodo has experienced a dramatic increase in platform traffic, driven in large part by automated traffic and AI scrapers/bots (see also <a href="https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/">our recent blog post</a>). To ensure we continue providing a high-quality, fast, and responsive service to our research community, our team has been actively optimizing and scaling our infrastructure to cope with this high load.</p>
+<p>Unfortunately, during one of these infrastructure scaling adjustments to our web caching, an unexpected configuration error was introduced.</p>
+<h4>What happened?</h4>
+<p>While adjusting our caching rules to better handle heavy automated traffic, we incorrectly configured the ones for the DOI badge images, visible in the record landing pages.</p>
+<p>Instead of serving a static badge image, the caching layer inadvertently cached the active session state (anonymous or authenticated) of the user requesting it. As a result, if a subsequent user visited a record landing page that triggered that specific badge path, they were accidentally served the session of the previous user, effectively impersonating their account. In practical terms, for as long as a session was mixed up, the other person could see and do the same things the account owner could while signed-in.</p>
+<p>Users navigating the site during these 48 hours may have experienced:</p>
+<ul>
+<li>Being suddenly logged out of their account.</li>
+<li>Finding themselves temporarily logged into another user's account.</li>
+</ul>
+<p>User reports of unexpected account behaviour during this period confirmed our analysis of the access logs.</p>
+<h4>Impact analysis</h4>
+<p>We analysed approximately 5.8 million HTTP access log entries from our monitoring systems and cross-referenced them with every affected account.</p>
+<p>Our findings show that the real-world impact was largely contained:</p>
+<ul>
+<li>Approximately 3,000 accounts had their session reused by a different IP address. Because a signed-in user's email address is shown in the account menu, that email address may have been visible to another person in roughly 2,200 of these cases. In a smaller subset, other account settings pages were opened, which also show full name, e-mail, affiliation, and linked accounts.</li>
+<li>One user accidentally modified personal information of another account. Both accounts have been fully restored, no credentials or tokens were leaked.</li>
+<li>One user accidentally published a record on behalf of another user due to a cached session. The issue has been solved.</li>
+<li>A limited number of users connected their external login to the wrong account. All wrong accounts have been unlinked.</li>
+<li>No users generated shared links or granted permanent unauthorized access to restricted records.</li>
+<li>For 221 records that have restricted files, the in-browser file preview could have been shown to another person holding the owner's session, and for some of these a preview was opened. We confirmed that none of these restricted files were downloaded.</li>
+</ul>
+<p>Where we were able to follow up with the users involved, they confirmed that these actions were accidental.</p>
+<h4>Actions taken</h4>
+<p>As soon as the bug was identified, we took Zenodo offline for about 45 minutes on May 15. The faulty caching rule was completely removed and we invalidated all active user sessions, logging everyone out and immediately terminating any lingering or mixed sessions.</p>
+<p>As a strict precautionary measure, <strong>all private access tokens created during the 48-hour incident window have been permanently revoked</strong>.</p>
+<p>All affected users have been contacted. In line with our data-protection obligations, we assessed the incident together with our Data Protection Officer and agreed on the scope and the actions described here.</p>
+<hr>
+<h4>Frequently Asked Questions (FAQ)</h4>
+<h5>Do I need to change my password or tokens?</h5>
+<p><strong>No.</strong> Passwords and tokens are encrypted and are never exposed in plain text.</p>
+<h5>Why did my API/Personal Access Token stop working?</h5>
+<p>If you generated a Personal Access Token between <strong>May 13 (15:30 CEST) and May 15 (15:15 CEST)</strong>, we proactively revoked it to protect your account. You simply need to go to your profile settings and generate a new token. <em>Tokens created before or after this window are completely unaffected.</em></p>
+<h5>Was my restricted data accessed?</h5>
+<p>No restricted files were downloaded, which was confirmed from our access logs. For a number of records with restricted files, the in-browser preview, which shows part of a file, may have been visible to another person during the window. If you own one of these records, we have contacted you directly with the details.</p>
+<h5>I noticed a strange change on my account or a duplicate record. What should I do?</h5>
+<p>If you still see something unexpected that occurred strictly during the May 13–15 window, please contact us on support.</p>
+<h5>How do I know if I was affected?</h5>
+<p>If you were affected, we have emailed the address on your account. If you did not receive an email from us about this incident, you were not in the affected group.</p>
+<hr>
+<p>We sincerely apologize for this incident and any confusion or concern it may have caused. While it is essential to adapt our infrastructure to handle modern web and AI traffic, we are reviewing our internal staging and testing procedures to ensure traffic-handling updates undergo stricter isolation rules before reaching production.</p>
+</div>
+  
+  <br />
+  <br />
+
+  
+    
 <a href="../../2026/04/13/2026-04-13-latest-platform-updates/"><h1>Latest platform improvements and updates</h1></a>
 
 <p class="meta">
@@ -196,61 +274,6 @@ We've designed these resources to give you instant answers to common questions s
 reserving research outputs, and providing reliable access to research for the global community.
 Ensuring that research remains open, accessible, and reusable continues to guide our technical and operational decisions.</p>
 <p>Thank you for your understanding and for your continued use of Zenodo.</p>
-</div>
-  
-  <br />
-  <br />
-
-  
-    
-<a href="../../2025/11/25/2025-11-14-search-api-updates/"><h1>New rate-limits to Search API</h1></a>
-
-<p class="meta">
-  by
-  
-    
-    
-    <img class="img-rounded" width=18 height=18 src="../../static/img/authors/aioannidis.jpg" />
-    
-    
-    
-    Alex Ioannidis,
-  
-  on November 25, 2025
-</p>
-<hr />
-<div class="body"><p>As Zenodo continues to grow, we're taking steps to keep the service fast and reliable for everyone.
-Over the past year, we've seen a sharp rise in aggressive and covert harvesting activity targeting our search endpoints, and often at volumes that disrupt normal use.
-Our team has been blocking misbehaving clients on an almost daily basis to maintain stability for researchers who rely on Zenodo for browsing, searching, and depositing their work.
-As these attacks have intensified, we're introducing new rate limits on our records search API to help protect the platform and ensure fair access for all users.</p>
-<h3>What's changing?</h3>
-<p>Starting today, we're enforcing the following limits on our <strong>records search endpoints</strong>:</p>
-<ul>
-<li><strong>Page sizes</strong>: Maximum 25 results per page for anonymous requests, 100 results per page for authenticated requests</li>
-<li><strong>Request frequency</strong>: Maximum 30 requests per minute (for both anonymous and authenticated users)</li>
-</ul>
-<p>These limits ensure that Zenodo remains responsive for everyone.
-The higher page limit for authenticated requests also allows us to contact users if we notice usage patterns that our other APIs could better serve.</p>
-<h3>Why these changes?</h3>
-<p>Our infrastructure prioritizes researchers who are searching, browsing, and discovering content on Zenodo.
-But we've seen automated systems request very large amounts of data very quickly (up to 500 requests per second), which uses up resources and slows things down for everyone else.</p>
-<p>After analysing current access patterns, we designed these new limits to accommodate typical use cases.
-If you're just searching for related work, browsing records, or managing your community, you won't notice a difference.</p>
-<h3>Better alternatives for bulk data access</h3>
-<p>If you've built scripts, applications, or integrations using the search API for bulk harvesting, or need large amounts of Zenodo metadata (to build indexes, perform analysis, or keep external systems synchronized), we highly recommend using the following methods:</p>
-<ul>
-<li><strong><a href="https://developers.zenodo.org/#oai-pmh">OAI-PMH</a></strong>: A standardized protocol for harvesting metadata and keeping systems synchronized with repositories like Zenodo.
-It supports incremental updates (only fetching what's new or changed), filtering by community, and multiple metadata formats.
-OAI-PMH delivers 50 records per page and has the same 30 requests per minute limit.</li>
-<li><strong><a href="https://developers.zenodo.org/#metadata-dumps">Metadata dumps</a></strong>: Monthly exports of all Zenodo metadata that you can download and process on your own systems.
-This is the most efficient way to access bulk metadata, especially if you need to analyze large portions of Zenodo's content.
-The dumps are available in DataCite XML and JSON formats.</li>
-</ul>
-<h3>Looking ahead</h3>
-<p>We're working to scale Zenodo sustainably while keeping the service responsive and user-friendly.
-We'll closely monitor how these changes perform and make adjustments if needed.
-As the threat landscape is evolving rapidly, we are very likely to introduce further mitigation measures in the future.</p>
-<p>If you have questions regarding these changes, or need help transitioning to OAI-PMH or metadata dumps, please <a href="https://zenodo.org/support">contact our support team</a>.</p>
 </div>
   
   <br />

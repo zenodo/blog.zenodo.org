@@ -79,6 +79,53 @@
 
   
     
+<a href="2026/12/01/2026-12-01-gitlab/"><h1>Zenodo now speaks GitLab 🦊</h1></a>
+
+<p class="meta">
+  by
+  
+    
+    
+    <img class="img-rounded" width=18 height=18 src="static/img/authors/msalazar.jpg" />
+    
+    
+    
+    Maira Salazar,
+  
+    
+    
+    <img class="img-rounded" width=18 height=18 src="static/img/authors/ntarocco.jpg" />
+    
+    
+    
+    Nicola Tarocco,
+  
+  on December 1, 2026
+</p>
+<hr />
+<div class="body"><h3>Automatically archive your software from GitLab.com</h3>
+<p>Since 2014, Zenodo has had an <a href="https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content#issuing-a-persistent-identifier-for-your-repository-with-zenodo">integration with GitHub</a> that enables researchers to easily archive research software in GitHub into Zenodo. We have now enabled the same archival feature for <a href="https://gitlab.com">GitLab.com</a>, allowing researchers to automate the release of research software directly from their projects.</p>
+<p>We are very excited to expand this feature to GitLab projects, providing a seamless way to archive releases and issue persistent Digital Object Identifiers (DOIs) for users of both GitLab and Zenodo.</p>
+<div align="center" style="padding:20px"><img src="/2026/12/01/2026-12-01-gitlab/gitlab.png" width="50%" alt="Zenodo GitLab settings page with enabled projects" /><br/><i>GitLab settings page</i></div><p>We have updated our <a href="https://help.zenodo.org/docs/vcs/">documentation</a> to make it as easy as possible to start using this feature. All you need to do is connect your GitLab account via the <a href="https://zenodo.org/account/settings/vcs/gitlab/">Zenodo settings page</a> and enable the projects you want to archive.</p>
+<p>Zenodo archives your project and issues a new DOI each time you create a new GitLab <a href="https://docs.gitlab.com/user/project/releases/">release</a>.</p>
+<h3>GitHub users: reauthorize your account</h3>
+<p>To support the new GitLab integration, we've updated how Zenodo connects to code platforms. As a result, the next time you use the GitHub integration, GitHub may ask you to reauthorize Zenodo's access again. Just follow the prompt and everything will keep working as before.</p>
+<p><strong>Why the change?</strong> Zenodo now needs permission to see who collaborates on your public repositories, which makes it easier to work together on shared repositories in Zenodo. To enable this change, we’ve removed a permission we no longer need (admin access to repository hooks in public or private repositories), adding instead a permission that limits access to public repositories, reducing Zenodo’s access to your repository settings.</p>
+<h3>For InvenioRDM adopters: bring your own GitLab</h3>
+<p>If you run your own InvenioRDM repository, you can use the GitLab integration too. It's built into <a href="https://inveniosoftware.org/products/rdm/">InvenioRDM</a>, the open-source platform Zenodo runs on, through the new <a href="https://github.com/inveniosoftware/invenio-vcs/">Invenio-VCS module</a>. Any institution running InvenioRDM can connect it to GitLab.com, to its own self-hosted GitLab instance, or to other version control platforms.</p>
+<p><strong>Acknowledgements:</strong> These features were part of the <a href="https://about.zenodo.org/projects/everse/">European Virtual Institute for Research Software Excellence (EVERSE) project</a>, improving the quality of research software.</p>
+<p><strong>Stay Connected &amp; Informed:</strong></p>
+<ul>
+<li>Subscribe to our <a href="https://newsletters.zenodo.org/subscription/form">newsletter</a>.</li>
+<li>Explore the <a href="https://help.zenodo.org/docs/">updated documentation pages</a>.</li>
+</ul>
+</div>
+  
+  <br />
+  <br />
+
+  
+    
 <a href="2026/09/15/2026-09-15-stability-and-performance-updates/"><h1>Zenodo performance: an update on the current situation</h1></a>
 
 <p class="meta">
@@ -190,84 +237,6 @@ To prevent automated abuse, high-volume requests using generic User-Agents (such
 <li>Subscribe to our <a href="https://newsletters.zenodo.org/subscription/form">newsletter</a>.</li>
 <li>Explore the <a href="https://help.zenodo.org/docs/">updated documentation pages</a>.</li>
 </ul>
-</div>
-  
-  <br />
-  <br />
-
-  
-    
-<a href="2026/05/21/2026-05-21-session-incident/"><h1>Session exposure incident (May 13–15, 2026)</h1></a>
-
-<p class="meta">
-  by
-  
-    
-    
-    <img class="img-rounded" width=18 height=18 src="static/img/authors/ntarocco.jpg" />
-    
-    
-    
-    Nicola Tarocco,
-  
-  on May 21, 2026
-</p>
-<hr />
-<div class="body"><div class="alert alert-warning" align="left" style="margin: 20px auto;max-width: 90%;">
-<p>
-Between May 13 and 15, 2026, a misconfiguration briefly caused some signed-in Zenodo user sessions to be served to other website visitors. This was an internal technical error, and <strong>not an external malicious attack or hack.</strong>
-</p>
-<br>
-<p>We have already fixed the issue and taken the necessary remediation steps, <strong>and for nearly everyone, no action is required.</strong></p>
-</p>
-</div><p>On May 15, 2026, the Zenodo team identified and resolved a web caching misconfiguration that temporarily exposed user sessions to other active users visiting specific URL pathways.</p>
-<ul>
-<li><strong>Incident start:</strong> May 13, 2026, at 15:30 CEST (13:30 UTC)</li>
-<li><strong>Incident resolution &amp; fix applied:</strong> May 15, 2026, at 15:15 CEST (13:15 UTC)</li>
-</ul>
-<p>We take data privacy and platform security seriously. Below is a transparent breakdown of what happened, the limited scope of the impact, how we resolved it, and what it means for your account.</p>
-<h4>Why was the change made?</h4>
-<p>Zenodo has experienced a dramatic increase in platform traffic, driven in large part by automated traffic and AI scrapers/bots (see also <a href="https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/">our recent blog post</a>). To ensure we continue providing a high-quality, fast, and responsive service to our research community, our team has been actively optimizing and scaling our infrastructure to cope with this high load.</p>
-<p>Unfortunately, during one of these infrastructure scaling adjustments to our web caching, an unexpected configuration error was introduced.</p>
-<h4>What happened?</h4>
-<p>While adjusting our caching rules to better handle heavy automated traffic, we incorrectly configured the ones for the DOI badge images, visible in the record landing pages.</p>
-<p>Instead of serving a static badge image, the caching layer inadvertently cached the active session state (anonymous or authenticated) of the user requesting it. As a result, if a subsequent user visited a record landing page that triggered that specific badge path, they were accidentally served the session of the previous user, effectively impersonating their account. In practical terms, for as long as a session was mixed up, the other person could see and do the same things the account owner could while signed-in.</p>
-<p>Users navigating the site during these 48 hours may have experienced:</p>
-<ul>
-<li>Being suddenly logged out of their account.</li>
-<li>Finding themselves temporarily logged into another user's account.</li>
-</ul>
-<p>User reports of unexpected account behaviour during this period confirmed our analysis of the access logs.</p>
-<h4>Impact analysis</h4>
-<p>We analysed approximately 5.8 million HTTP access log entries from our monitoring systems and cross-referenced them with every affected account.</p>
-<p>Our findings show that the real-world impact was largely contained:</p>
-<ul>
-<li>Approximately 3,000 accounts had their session reused by a different IP address. Because a signed-in user's email address is shown in the account menu, that email address may have been visible to another person in roughly 2,200 of these cases. In a smaller subset, other account settings pages were opened, which also show full name, e-mail, affiliation, and linked accounts.</li>
-<li>One user accidentally modified personal information of another account. Both accounts have been fully restored, no credentials or tokens were leaked.</li>
-<li>One user accidentally published a record on behalf of another user due to a cached session. The issue has been solved.</li>
-<li>A limited number of users connected their external login to the wrong account. All wrong accounts have been unlinked.</li>
-<li>No users generated shared links or granted permanent unauthorized access to restricted records.</li>
-<li>For 221 records that have restricted files, the in-browser file preview could have been shown to another person holding the owner's session, and for some of these a preview was opened. We confirmed that none of these restricted files were downloaded.</li>
-</ul>
-<p>Where we were able to follow up with the users involved, they confirmed that these actions were accidental.</p>
-<h4>Actions taken</h4>
-<p>As soon as the bug was identified, we took Zenodo offline for about 45 minutes on May 15. The faulty caching rule was completely removed and we invalidated all active user sessions, logging everyone out and immediately terminating any lingering or mixed sessions.</p>
-<p>As a strict precautionary measure, <strong>all private access tokens created during the 48-hour incident window have been permanently revoked</strong>.</p>
-<p>All affected users have been contacted. In line with our data-protection obligations, we assessed the incident together with our Data Protection Officer and agreed on the scope and the actions described here.</p>
-<hr>
-<h4>Frequently Asked Questions (FAQ)</h4>
-<h5>Do I need to change my password or tokens?</h5>
-<p><strong>No.</strong> Passwords and tokens are encrypted and are never exposed in plain text.</p>
-<h5>Why did my API/Personal Access Token stop working?</h5>
-<p>If you generated a Personal Access Token between <strong>May 13 (15:30 CEST) and May 15 (15:15 CEST)</strong>, we proactively revoked it to protect your account. You simply need to go to your profile settings and generate a new token. <em>Tokens created before or after this window are completely unaffected.</em></p>
-<h5>Was my restricted data accessed?</h5>
-<p>No restricted files were downloaded, which was confirmed from our access logs. For a number of records with restricted files, the in-browser preview, which shows part of a file, may have been visible to another person during the window. If you own one of these records, we have contacted you directly with the details.</p>
-<h5>I noticed a strange change on my account or a duplicate record. What should I do?</h5>
-<p>If you still see something unexpected that occurred strictly during the May 13–15 window, please contact us on support.</p>
-<h5>How do I know if I was affected?</h5>
-<p>If you were affected, we have emailed the address on your account. If you did not receive an email from us about this incident, you were not in the affected group.</p>
-<hr>
-<p>We sincerely apologize for this incident and any confusion or concern it may have caused. While it is essential to adapt our infrastructure to handle modern web and AI traffic, we are reviewing our internal staging and testing procedures to ensure traffic-handling updates undergo stricter isolation rules before reaching production.</p>
 </div>
   
   <br />
